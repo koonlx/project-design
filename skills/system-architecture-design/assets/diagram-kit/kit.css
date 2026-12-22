@@ -1,0 +1,204 @@
+/* diagram kit · 다크 한 가지 테마의 시각 토큰과 화면 틀. 값의 근거는 references/visual-system.md
+ * 참고: 점 격자 캔버스·아이콘 타일 카드(Railway·OpenAI Platform), 선 위 알약(Quo),
+ * 옅은 영역 패널(Laravel Cloud), 표 카드(Supabase Schema Visualizer), 연결 강조(incident.io). */
+:root {
+  color-scheme: dark;
+  --font: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Segoe UI", sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, monospace;
+
+  --page: #0c0d10;
+  --canvas: #111216;
+  --dot: #2a2c33;
+  --group: #17191e;
+  --surface: #1c1e24;
+  --surface-2: #23262d;
+  --ink: #eceef2;
+  --ink-2: #b6bbc5;
+  --ink-3: #868b96;
+  --rule: #2c2f37;
+  --stroke: #343843;
+  --edge: #c3c8d1;
+  --edge-soft: #8e94a0;
+  --accent: #78a6ff;
+  --warn: #e6a23c;
+  --danger: #f07a66;
+  --proto-bg: #1e2a44;
+  --proto-ink: #9dbdff;
+  --shadow: #000000;
+  --sh1: 0.35;
+  --sh2: 0.25;
+  --k-process: #78a6ff;
+  --k-store: #4fc59d;
+  --k-queue: #e6a23c;
+  --k-doc: #a1a7b3;
+  --k-external: #a1a7b3;
+  --k-actor: #b293ff;
+  --k-key: #e6b43c;
+  --g-device: #78a6ff;
+  --g-cloud: #b293ff;
+  --g-server: #4fc59d;
+  --g-os: #e6a23c;
+  --g-compute: #a1a7b3;
+  --g-store: #4fc59d;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--page); color: var(--ink); font: 15px/1.6 var(--font); -webkit-font-smoothing: antialiased; }
+button { font: inherit; color: inherit; }
+main { max-width: 1360px; margin: 0 auto; padding: 28px 16px 72px; }
+
+/* 머리 */
+.dk-head { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; flex-wrap: wrap; }
+.dk-eyebrow { font-size: 12px; font-weight: 600; color: var(--ink-3); margin: 0; }
+.dk-title { font-size: clamp(22px, 3vw, 26px); line-height: 1.25; margin: 2px 0 6px; font-weight: 700; letter-spacing: -.01em; }
+.dk-summary { color: var(--ink-2); margin: 0; max-width: 760px; font-size: 14.5px; }
+.dk-status { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--stroke); color: var(--ink-2); background: var(--surface); white-space: nowrap; }
+.dk-status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--ink-3); }
+.dk-status[data-status="current"]::before { background: var(--k-store); }
+.dk-status[data-status="target"]::before { background: var(--accent); }
+.dk-status[data-status="unlinked"]::before, .dk-status[data-status="unverified"]::before { background: var(--warn); }
+
+/* 첫 단계 관점 탭 */
+.dk-nav { display: flex; gap: 2px; flex-wrap: wrap; margin: 20px 0 0; border-bottom: 1px solid var(--rule); }
+.dk-nav button { border: 0; background: none; padding: 8px 12px; color: var(--ink-2); cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; font-size: 14px; }
+.dk-nav button[aria-current="page"] { color: var(--ink); border-bottom-color: var(--ink); font-weight: 600; }
+.dk-nav button:hover { color: var(--ink); }
+.dk-nav .dk-kind { font-size: 11px; color: var(--ink-3); margin-left: 6px; font-weight: 500; }
+.dk-question { margin: 16px 0 2px; font-weight: 650; font-size: 16px; }
+.dk-viewcap { margin: 0 0 12px; color: var(--ink-2); font-size: 14px; max-width: 860px; }
+
+/* 코드 예시는 같은 다크 diagram system을 쓰되, 실행 그래프 대신 읽을 수 있는 코드 줄을 보여 준다. */
+.dk .code-panel { fill: var(--surface); stroke: var(--stroke); stroke-width: 1; }
+.dk .code-rule { stroke: var(--rule); stroke-width: 1; }
+.dk .code-title { font-size: 13px; font-weight: 650; fill: var(--ink); }
+.dk .code-path { font-family: var(--mono); font-size: 10.5px; fill: var(--ink-3); }
+.dk .code-badge { fill: var(--surface-2); stroke: var(--stroke); stroke-width: 1; }
+.dk .code-lang { font-family: var(--mono); font-size: 10px; font-weight: 650; fill: var(--accent); }
+.dk .code-state { fill: color-mix(in srgb, var(--warn) 12%, var(--surface)); stroke: color-mix(in srgb, var(--warn) 42%, var(--stroke)); }
+.dk .code-state-label { font-size: 10px; font-weight: 650; fill: var(--warn); }
+.dk .code-ln { font-family: var(--mono); font-size: 10.5px; fill: var(--ink-3); }
+.dk .code-line { font-family: var(--mono); font-size: 12px; fill: var(--ink); }
+.dk .code-basis { font-size: 10.5px; fill: var(--ink-3); }
+
+/* 캔버스 */
+.dk-stage { position: relative; display: flex; flex-direction: column; height: min(78vh, 780px); min-height: 420px; border: 1px solid var(--rule); border-radius: 16px; overflow: hidden; background: var(--canvas); }
+/* 그림 영역은 페이지 스크롤을 가두지 않는다. 기본 휠·세로 스와이프는 페이지로 가고,
+   그림 이동은 끌기·가로 스와이프·화살표 키, 확대는 ⌘/Ctrl+휠·버튼으로 한다. */
+.dk-viewport { position: relative; flex: 1 1 auto; min-height: 0; overflow: hidden; cursor: grab; touch-action: pan-y pinch-zoom; display: grid; place-items: safe center; outline: none; }
+.dk-viewport:focus-visible { box-shadow: inset 0 0 0 2px var(--accent); }
+.dk-viewport > svg { margin: 12px; }
+.dk-viewport.dk-dragging { cursor: grabbing; user-select: none; }
+.dk-ghost { position: absolute; overflow: hidden; pointer-events: none; z-index: 1; }
+.dk-ghost > div { display: grid; place-items: safe center; min-height: 100%; }
+.dk-ghost svg { margin: 12px; }
+/* 깊이 경로는 그림 위에 띄우지 않고 무대 맨 위 띠로 둔다. 그림 영역이 그만큼 줄어 내용을 가리지 않는다. */
+.dk-depth { order: -1; flex: none; display: flex; align-items: center; gap: 4px; min-height: 44px; padding: 6px 12px 6px 8px; background: var(--surface); border-bottom: 1px solid var(--rule); font-size: 13px; color: var(--ink-3); overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
+.dk-depth::-webkit-scrollbar { display: none; }
+.dk-depth[hidden] { display: none; }
+.dk-depth button { flex: none; border: 0; background: none; color: var(--ink-2); cursor: pointer; padding: 3px 6px; border-radius: 6px; }
+.dk-depth button:hover { background: var(--surface-2); color: var(--ink); }
+.dk-depth .dk-back { display: inline-grid; place-items: center; width: 28px; height: 28px; padding: 0; color: var(--ink); background: var(--surface-2); }
+.dk-depth .dk-sep { flex: none; color: var(--stroke); }
+.dk-depth span[aria-current] { flex: none; color: var(--ink); font-weight: 600; padding: 3px 4px; }
+.dk-zoom { position: absolute; left: 12px; bottom: 12px; z-index: 2; display: flex; align-items: center; gap: 2px; padding: 3px; background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; box-shadow: 0 1px 2px rgb(0 0 0 / .05), 0 4px 14px rgb(0 0 0 / .06); }
+.dk-zoom button { min-width: 28px; height: 28px; padding: 0 8px; border: 0; background: none; border-radius: 7px; cursor: pointer; font-size: 13px; color: var(--ink-2); }
+.dk-zoom button:hover { background: var(--surface-2); color: var(--ink); }
+.dk-zoom output { font-size: 12px; color: var(--ink-3); min-width: 40px; text-align: center; font-variant-numeric: tabular-nums; }
+.dk-legend { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 14px 2px 0; font-size: 12.5px; color: var(--ink-2); }
+.dk-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.dk-legend svg { flex: none; }
+.dk-notes { margin: 14px 0 0; padding: 0 0 0 18px; color: var(--ink-2); font-size: 14px; }
+.dk-notes li + li { margin-top: 2px; }
+details.dk-text { margin: 14px 0 0; font-size: 14px; color: var(--ink-2); }
+details.dk-text summary { cursor: pointer; color: var(--ink); font-weight: 600; }
+details.dk-text ol { margin: 8px 0 0; padding-left: 20px; }
+.dk-lint { margin-top: 16px; font: 12px/1.5 var(--mono); background: var(--surface-2); padding: 12px; border-radius: 8px; white-space: pre-wrap; }
+
+/* SVG 공통 */
+svg.dk { font-family: var(--font); overflow: visible; }
+.dk .bg-canvas { fill: var(--canvas); }
+.dk .bg-dot { fill: var(--dot); }
+.dk .sh-1 { flood-color: var(--shadow); flood-opacity: var(--sh1); }
+.dk .sh-2 { flood-color: var(--shadow); flood-opacity: var(--sh2); }
+.dk .t-title { font-size: 13.5px; font-weight: 600; fill: var(--ink); }
+.dk .t-sub { font-size: 11.5px; fill: var(--ink-3); }
+.dk .t-edge { font-size: 11.5px; font-weight: 500; fill: var(--ink-2); }
+.dk .t-proto { font-family: var(--mono); font-size: 10.5px; font-weight: 650; fill: var(--proto-ink); }
+.dk .t-group { font-size: 12.5px; font-weight: 600; fill: var(--ink-2); }
+.dk .t-badge { font-size: 10.5px; font-weight: 600; }
+.dk .t-mono { font-family: var(--mono); font-size: 11.5px; }
+.dk .t-uq { font-family: var(--mono); font-size: 8.5px; font-weight: 700; fill: var(--ink-3); letter-spacing: -.02em; }
+.dk .t-halo { paint-order: stroke; stroke: var(--canvas); stroke-width: 4px; stroke-linejoin: round; }
+.dk .glyph { fill: none; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+
+.dk .n-card { fill: var(--surface); stroke: var(--stroke); stroke-width: 1; }
+.dk .n-ext { fill: var(--surface-2); }
+.dk .n-planned { stroke-dasharray: 5 4; stroke: var(--ink-3); }
+.dk .n-head { fill: var(--surface-2); }
+.dk .n-row { stroke: var(--rule); stroke-width: 1; }
+.dk .g-panel { stroke: var(--rule); stroke-width: 1; }
+.dk .g-badge { fill: var(--surface); stroke: var(--rule); stroke-width: 1; }
+.dk .tag-warn { fill: color-mix(in srgb, var(--warn) 14%, var(--surface)); stroke: color-mix(in srgb, var(--warn) 45%, var(--surface)); stroke-width: 1; }
+
+.dk .pill-bg { fill: var(--surface); stroke: var(--stroke); stroke-width: 1; }
+.dk .pill-danger { stroke: var(--danger); }
+.dk .pill-proto { fill: var(--proto-bg); }
+
+.dk .e-line { fill: none; stroke: var(--edge); stroke-width: 1.3; stroke-linejoin: round; }
+.dk .e-async { stroke-dasharray: 5 4; }
+.dk .e-return { stroke: var(--edge-soft); stroke-dasharray: 3 3; }
+.dk .e-dep { stroke: var(--edge-soft); stroke-dasharray: 1 3; stroke-linecap: round; }
+.dk .e-ref { stroke-dasharray: 5 4; }
+.dk .e-danger { stroke: var(--danger); }
+.dk .e-accent { stroke: var(--accent); stroke-width: 1.7; }
+.dk .m-fill { fill: var(--edge); }
+.dk .m-soft { fill: var(--edge-soft); }
+.dk .m-open { fill: none; stroke: var(--edge); stroke-width: 1.3; stroke-linejoin: round; stroke-linecap: round; }
+.dk .m-danger { fill: var(--danger); }
+.dk .m-accent { fill: var(--accent); }
+.dk .crow { fill: none; stroke: var(--edge); stroke-width: 1.3; }
+.dk .crow-bg { fill: var(--surface); stroke: var(--edge); stroke-width: 1.3; }
+
+/* 연결 강조 */
+.dk .edge-el, .dk .node-el { transition: opacity .12s ease; }
+.dk.hl .edge-el:not(.hot) { opacity: .16; }
+.dk.hl .node-el:not(.hot) { opacity: .4; }
+.dk.hl path.edge-el.hot { stroke: var(--accent); }
+.dk.hl .pill.hot .pill-bg { stroke: var(--accent); }
+
+.dk .s-life { stroke: var(--edge-soft); stroke-width: 1; stroke-dasharray: 3 4; }
+.dk .s-act { fill: var(--surface); stroke: var(--edge); stroke-width: 1; }
+.dk .s-frame { fill: none; stroke: var(--edge-soft); stroke-width: 1; }
+.dk .s-tab { fill: var(--surface-2); stroke: var(--edge-soft); stroke-width: 1; }
+.dk .s-sep { stroke: var(--edge-soft); stroke-width: 1; stroke-dasharray: 4 4; }
+.dk .s-note { fill: var(--surface); stroke: var(--stroke); stroke-width: 1; }
+.dk .s-commit { stroke-width: 2; }
+
+/* 들어갈 수 있는 카드·영역. 들어갈 수 없는 카드는 평평한 회색 테두리 한 장이다. */
+.dk .n-drill { stroke: color-mix(in srgb, var(--accent) 55%, var(--stroke)); }
+.dk .n-sheet { fill: var(--surface-2); stroke: color-mix(in srgb, var(--accent) 35%, var(--stroke)); stroke-width: 1; }
+.dk .n-divider { stroke: var(--rule); stroke-width: 1; }
+.dk .n-open { fill: color-mix(in srgb, var(--accent) 16%, var(--surface)); }
+.dk .g-drill { stroke: color-mix(in srgb, var(--accent) 40%, var(--rule)); }
+.dk .g-open { fill: color-mix(in srgb, var(--accent) 14%, var(--surface)); stroke: color-mix(in srgb, var(--accent) 40%, var(--surface)); stroke-width: 1; }
+.dk .drill { cursor: pointer; outline: none; }
+.dk .drill:hover .n-card, .dk .drill:hover .g-panel, .dk .drill:hover .n-sheet { stroke: var(--accent); }
+.dk .drill:hover .n-open { fill: color-mix(in srgb, var(--accent) 30%, var(--surface)); }
+.dk .drill:focus-visible .focus { stroke: var(--accent); stroke-width: 2; fill: none; }
+.dk .focus { fill: none; stroke: none; }
+
+/* 내보내기 */
+body.dk-export { background: var(--canvas); }
+body.dk-export main { max-width: none; padding: 0; }
+.dk-export-frame { padding: 26px 28px 22px; display: inline-block; background: var(--canvas); }
+.dk-export-frame h2 { margin: 0 0 2px; font-size: 18px; font-weight: 700; }
+.dk-export-frame p { margin: 0 0 16px; font-size: 13px; color: var(--ink-2); }
+.dk-export-frame .dk-legend { margin-top: 16px; }
+
+@media (max-width: 640px) {
+  main { padding: 20px 16px 56px; }
+  .dk-nav { overflow-x: auto; flex-wrap: nowrap; }
+  .dk-nav button { white-space: nowrap; }
+  .dk-stage { height: 70vh; }
+}

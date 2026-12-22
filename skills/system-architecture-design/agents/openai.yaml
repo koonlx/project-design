@@ -1,0 +1,7 @@
+interface:
+  display_name: "시스템 아키텍처 설계"
+  short_description: "실행 위치·환경·코드·서비스 자원·자료 흐름을 설계합니다"
+  brand_color: "#2F6FDF"
+  default_prompt: "$system-architecture-design를 사용해 실행 경계·배포 환경·코드 책임·서비스 자원·transaction 흐름을 설계하고 current와 target 상태를 구분해줘."
+policy:
+  allow_implicit_invocation: true

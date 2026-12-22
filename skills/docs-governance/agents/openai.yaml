@@ -1,0 +1,7 @@
+interface:
+  display_name: "문서 관리"
+  short_description: "프로젝트 문서 관리 요청을 연결하고 기준에 맞는지 검사합니다"
+  brand_color: "#0EA5E9"
+  default_prompt: "$docs-governance를 사용해 문서 관리 요청을 알맞은 절차로 연결하거나, 사용자가 요청한 읽기 전용 감사를 실행해줘."
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,23 @@
+{
+  "name": "project-design",
+  "version": "0.1.4",
+  "description": "프로젝트 설계 인터뷰, 제품 완성도, 설계 승인, 아키텍처, 결정 기록과 문서 관리를 위한 스킬 묶음입니다.",
+  "author": {
+    "name": "Personal"
+  },
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "프로젝트 설계",
+    "shortDescription": "설계 인터뷰부터 아키텍처·문서 관리까지 제공합니다.",
+    "longDescription": "각 스킬은 독립적으로 호출됩니다. 설계 인터뷰, 제품 완성도, 설계 승인, 도메인 맥락, 아키텍처 설계, ADR, 문서 유지와 감사를 다룹니다.",
+    "developerName": "Personal",
+    "category": "Productivity",
+    "capabilities": [],
+    "defaultPrompt": [
+      "사용자의 목표와 원하는 경험을 바탕으로 이 기능의 설계를 인터뷰해줘.",
+      "이 프로젝트의 제품 요구와 기술 구조를 함께 검토해줘.",
+      "승인된 구조 결정을 프로젝트의 ADR 형식으로 기록해줘.",
+      "프로젝트 문서의 역할과 연결 상태를 점검해줘."
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+interface:
+  display_name: "도메인 맥락과 결정"
+  short_description: "지속해서 쓸 도메인 용어와 되돌리기 어려운 결정을 관리합니다"
+  brand_color: "#8B5CF6"
+  default_prompt: "$context-and-decisions를 사용해 도메인 맥락을 정리하고 되돌리기 어려운 결정을 기록해줘."
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,7 @@
+interface:
+  display_name: "설계 인터뷰"
+  short_description: "사용자의 목표와 원하는 경험을 질문해 구현 전 설계를 구체화합니다"
+  brand_color: "#8B5CF6"
+  default_prompt: "$design-interview를 사용해 사용자 목표와 원하는 경험을 구체화하고 구현 전 설계를 정리해줘."
+policy:
+  allow_implicit_invocation: true

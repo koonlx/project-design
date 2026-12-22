@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>__TITLE__</title>
+<style>
+__CSS__
+</style>
+</head>
+<body>
+<main>
+  <header class="dk-head">
+    <div>
+      <p class="dk-eyebrow"></p>
+      <h1 class="dk-title"></h1>
+      <p class="dk-summary"></p>
+    </div>
+    <span class="dk-status" hidden></span>
+  </header>
+  <nav class="dk-nav" aria-label="관점"></nav>
+  <p class="dk-question"></p>
+  <p class="dk-viewcap"></p>
+  <section class="dk-stage" aria-label="그림">
+    <div class="dk-viewport" tabindex="0" aria-label="그림 영역 · 끌거나 화살표 키로 이동, ⌘/Ctrl+휠로 확대, Esc로 뒤로"></div>
+    <nav class="dk-depth" aria-label="깊이" hidden></nav>
+    <div class="dk-zoom" role="group" aria-label="확대">
+      <button type="button" data-z="out" aria-label="축소">−</button>
+      <output aria-live="polite"></output>
+      <button type="button" data-z="in" aria-label="확대">+</button>
+      <button type="button" data-z="fit">맞춤</button>
+    </div>
+  </section>
+  <div class="dk-legend" aria-label="범례"></div>
+  <ul class="dk-notes"></ul>
+  <details class="dk-text"><summary>그림을 글로 읽기</summary><ol></ol></details>
+</main>
+<script type="application/json" id="dk-spec">
+__SPEC__
+</script>
+<script>
+__JS__
+</script>
+</body>
+</html>

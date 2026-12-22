@@ -1,0 +1,32 @@
+{
+  "project": "예시 · 아키텍처",
+  "title": "할 일 앱의 저장 경로",
+  "summary": "기기에 먼저 저장하고, 서버에는 뒤에 보낸다.",
+  "status": "proposal",
+  "views": [
+    {
+      "id": "overview",
+      "route": "overview",
+      "type": "graph",
+      "title": "전체 시스템",
+      "question": "자료는 어디에서 확정되고 어떻게 서버로 가나?",
+      "caption": "기기 DB에 확정한 뒤 API로 보낸다.",
+      "layout": { "colGap": 120, "rowGap": 80 },
+      "groups": [
+        { "id": "device", "label": "Mobile device", "badge": "앱", "kind": "device" },
+        { "id": "cloud", "label": "Server", "badge": "cloud", "kind": "cloud" }
+      ],
+      "nodes": [
+        { "id": "app", "label": "Client app", "kind": "process", "group": "device", "col": 0, "row": 0 },
+        { "id": "localdb", "label": "SQLite", "sub": "기기 저장", "kind": "store", "group": "device", "col": 0, "row": 1 },
+        { "id": "api", "label": "todo-api", "sub": "HTTP API", "kind": "process", "group": "cloud", "col": 1, "row": 0 },
+        { "id": "db", "label": "todos", "sub": "PostgreSQL", "kind": "store", "group": "cloud", "col": 1, "row": 1 }
+      ],
+      "edges": [
+        { "from": "app", "to": "localdb", "label": "할 일 저장" },
+        { "from": "app", "to": "api", "label": "변경 전송", "protocol": "HTTPS · JSON", "style": "async" },
+        { "from": "api", "to": "db", "label": "확정 저장" }
+      ]
+    }
+  ]
+}
